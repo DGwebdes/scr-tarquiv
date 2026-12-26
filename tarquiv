@@ -1,0 +1,69 @@
+#!/bin/bash
+
+
+# We should allow the user to choose the name of the archive and also pass more than one target directory to archive.
+# For now only takes one directory (reject files only) as target to archive
+
+targets=$#
+#all_args="$@"
+#echo "All arguments: ${all_args}"
+how_to_use="""
+	tarquiv usage: tarquiv <directory target> [name:OPTIONAL]
+
+	example			tarquiv /home/user user_archive
+	-h | --help		output this message
+
+	Note:			for the time being tarquiv does not run with SUDO
+"""
+
+# Check if no more than two arguments are provided and require at least one. Return script usage otherwise.
+#
+if [[ $targets > 2 ]]; then
+	echo "Too many arguments"
+	echo "tarquiv -h | --help to see tool usage"
+	exit 1
+elif [[ $targets -eq 0 ]]; then
+	echo "Needs at least one argument: Target directory"
+	echo "tarquiv -h | --help to see tool usage"
+	exit 1
+fi
+
+# Check for more than one argument. if so, second argument is the name of the archived files. 
+if [[ $targets > 1 ]]; then
+	archive_name="$2"
+	echo "Name of archive: $archive_name"
+fi
+# A Convoluted way of making the first argument either the target or the helper info
+# Need to have a check for when the target does not exists. TODO:
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+	echo "$how_to_use"
+	exit 2
+fi
+# Required target directory
+target_dir="$1"
+is_dir=$(file $target_dir | awk '{ printf $2 }')
+
+# Check if it's a directory
+if [[ $is_dir != "directory" ]]; then
+	echo "You are trying to archive a file. Or the Directory target does not exists." # Works for now
+	echo "tarquiv -h | --help to see tool usage"
+	exit 1
+fi
+
+# Right now does not run as sudo so it doesn't have all permissions to certain directories and files
+archive_it(){
+	local today=$(date '+%F_%H%M%S')
+
+	if [[ ! $archive_name ]]; then
+		tar -cvzf tarquiv_"$today".tar.gz "$target_dir" 2>/dev/null
+	else
+		tar -cvzf "$archive_name"-"$today".tar.gz "$target_dir" 2>/dev/null
+	fi
+
+	if [[ $? -eq 0 ]]; then
+		echo "Files Archived Successfully"
+	fi
+}
+
+
+archive_it
