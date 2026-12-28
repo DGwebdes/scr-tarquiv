@@ -10,10 +10,10 @@ targets=$#
 how_to_use="""
 	tarquiv usage: tarquiv <directory target> [name:OPTIONAL]
 
-	example			tarquiv /home/user user_archive
+	example			tarquiv /home/user user_archive_name
 	-h | --help		output this message
 
-	Note:			for the time being tarquiv does not run with SUDO
+	Note:			for the time being tarquiv does not run with SUDO and only archives one target at a time
 """
 
 # Check if no more than two arguments are provided and require at least one. Return script usage otherwise.
