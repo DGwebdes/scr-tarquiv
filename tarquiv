@@ -8,6 +8,7 @@ targets=$#
 #all_args="$@"
 #echo "All arguments: ${all_args}"
 how_to_use="""
+	tarquiv take two arguments at most, at least one is required.
 	tarquiv usage: tarquiv <directory target> [name:OPTIONAL]
 
 	example			tarquiv /home/user user_archive_name
@@ -64,6 +65,4 @@ archive_it(){
 		echo "Files Archived Successfully"
 	fi
 }
-
-
 archive_it
