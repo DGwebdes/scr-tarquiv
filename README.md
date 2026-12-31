@@ -9,14 +9,19 @@ Tarquiv is a bash script to simplify archiving logs and other important director
 Use tarquiv to quickly create .tar.gz archive files. Pass it the name of the target and a name.
 
 Clone the source repo:
-```git clone https://github.com/DGwebdes/scr-tarquiv.git```
+```bash
+git clone https://github.com/DGwebdes/scr-tarquiv.git
+```
 
 Run it:
-```./tarquiv <target-directory> [name]```
+```bash
+./tarquiv <target-directory> [name]
+```
 
 Name is optional, if no name is provided tarquiv preppends "tarquiv_"
 
 Tarquiv will output an archive file in the format:
+
 ```<name>-date_hour``` if name is provided, or
 ```tarquiv_date_hour``` if no name is provided
 
@@ -34,6 +39,7 @@ Tarquiv will only archive directories.
 
 ---
 
-_under-works_
+_Inpired_by_:
+[Roadmap.sh](https://roadmap.sh/projects/log-archive-tool)
 
 
